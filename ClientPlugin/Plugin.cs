@@ -101,10 +101,4 @@ public class Plugin : IPlugin
         generator.SetLayout<Simple>();
         MyGuiSandbox.AddScreen(generator.Dialog);
     }
-
-    //TODO: Uncomment and use this method to load asset files
-    /*public void LoadAssets(string folder)
-    {
-
-    }*/
 }

@@ -1,5 +1,4 @@
 using System;
-using System.Reflection;
 using Sandbox.Game.Entities;
 using Sandbox.Game.Entities.Cube;
 using Sandbox.Game.World;
@@ -11,11 +10,6 @@ namespace ClientPlugin;
 
 internal static class DockingMath
 {
-    private static readonly FieldInfo ConnectionPositionField = typeof(MyShipConnector)
-        .GetField("m_connectionPosition", BindingFlags.NonPublic | BindingFlags.Instance);
-    private static readonly FieldInfo ConnectorDummyLocalField = typeof(MyShipConnector)
-        .GetField("m_connectorDummyLocal", BindingFlags.NonPublic | BindingFlags.Instance);
-
     public static bool IsConnectorAvailable(MyShipConnector connector, bool localSide)
     {
         if (connector == null || connector.MarkedForClose || connector.CubeGrid == null || connector.CubeGrid.MarkedForClose)
@@ -352,10 +346,7 @@ internal static class DockingMath
                 connector.CubeGrid.PositionComp.WorldMatrixRef);
         }
 
-        if (ConnectionPositionField?.GetValue(connector) is Vector3 connectionPosition)
-            return Vector3D.Transform(connectionPosition, connector.PositionComp.WorldMatrixRef);
-
-        return connector.PositionComp.GetPosition();
+        return Vector3D.Transform(connector.m_connectionPosition, connector.PositionComp.WorldMatrixRef);
     }
 
     public static Vector3D GetConnectorModelCenterPosition(MyShipConnector connector)
@@ -758,10 +749,7 @@ internal static class DockingMath
         if (connector == null)
             return false;
 
-        if (!(ConnectorDummyLocalField?.GetValue(connector) is Matrix reflectedDummyLocal))
-            return false;
-
-        connectorDummyLocal = reflectedDummyLocal;
+        connectorDummyLocal = connector.m_connectorDummyLocal;
         return true;
     }
 

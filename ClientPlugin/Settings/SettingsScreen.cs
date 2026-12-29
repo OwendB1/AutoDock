@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using Sandbox;
 using Sandbox.Graphics.GUI;
+using VRage.Utils;
 using VRageMath;
 
 namespace ClientPlugin.Settings;
@@ -53,7 +54,15 @@ internal class SettingsScreen : MyGuiScreenBase
 
     public override void OnRemoved()
     {
-        ConfigStorage.Save(Config.Current);
+        try
+        {
+            ConfigStorage.Save(Config.Current);
+        }
+        catch (Exception exception)
+        {
+            MyLog.Default.Warning($"{Plugin.Name}: Failed to save config: {exception}");
+        }
+
         base.OnRemoved();
     }
 
