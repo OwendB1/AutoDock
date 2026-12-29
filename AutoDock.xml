@@ -15,5 +15,5 @@ Hotkeys, connector search radius, and advanced docking behavior can be configure
     <SourceDirectories>
     <Directory>ClientPlugin</Directory>
     </SourceDirectories>
-    <Commit>404d5d3c4572d05c48424fdccc058adb363adc01</Commit>
+    <Commit>8adbbc3c93226778ba5d330c5cef2b392d8d91a4</Commit>
 </PluginData>
